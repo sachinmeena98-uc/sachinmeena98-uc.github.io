@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sachin Meena | Video Editor, Web Developer, Mechanical Engineer</title>
+<meta name="claude:search" content="Portfolio website of Sachin Meena, a video editor, web developer and mechanical engineering student. Comic book web-slinger style with dark and light modes, project filters, and an animated character.">
+<meta name="description" content="Portfolio of Sachin Meena, mechanical engineering student at NIT Nagaland, video editor and web developer.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0B10;--fg:#F1F3F9;--mut:#A9AFC0;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);--red:#E63946;--cy:#00F0FF;--web:rgba(255,255,255,.22)}
+[data-theme=light]{--bg:#F4F7FB;--fg:#111827;--mut:#46506a;--card:rgba(255,255,255,.82);--line:rgba(17,24,39,.14);--cy:#0284C7;--web:rgba(17,24,39,.22)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .3s,color .3s}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(var(--web) 1px,transparent 1.6px) 0 0/14px 14px;opacity:.35;pointer-events:none;z-index:-1}
+[hidden]{display:none!important}
+a{color:var(--cy);text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+h1,h2,h3,.logo span{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(3rem,8vw,5.6rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:28px}
+h3{font-size:1.15rem;margin-bottom:6px}
+h1:hover,h2:hover,h3:hover,.btn.pri:hover{animation:glitch .35s steps(2) 2;text-shadow:2px 0 var(--cy),-2px 0 var(--red)}
+@keyframes glitch{25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 5%;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,transparent)}
+.logo{display:flex;align-items:center;gap:8px;color:var(--fg)}
+#links{display:flex;gap:22px}#links a{color:var(--fg);font-size:.9rem}#links a:hover{color:var(--cy)}
+.tools{display:flex;gap:8px}
+button,.btn{font:600 .9rem Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:4px;padding:9px 16px;display:inline-block}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;box-shadow:4px 4px 0 var(--cy)}
+#menu{display:none}
+section{position:relative;max-width:1120px;margin:auto;padding:80px 32px}
+.web{position:absolute;width:190px;height:190px;pointer-events:none;z-index:-1;fill:none}
+.tl{top:0;left:0}.tr{top:0;right:0;transform:scaleX(-1)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;min-height:100vh;padding-top:110px}
+.roles{list-style:none;margin:20px 0}
+.roles li{border-left:3px solid var(--line);padding:3px 12px;color:var(--mut);transition:.4s;font-weight:600}
+.roles li.on{border-color:var(--red);color:var(--fg);transform:translateX(6px)}
+.bio{color:var(--mut);max-width:54ch;margin-bottom:28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.frame{position:relative;perspective:900px;height:min(68vh,600px);min-height:420px}
+.art{position:absolute;inset:0;border:4px solid var(--fg);background:var(--panel);box-shadow:14px 14px 0 var(--red);transition:transform .15s}
+.art svg{width:100%;height:100%;display:block}
+.art{--panel:#16171f}
+[data-theme=light] .art{--panel:#fff}
+.hang{transform-origin:665px 870px;animation:sway 4s ease-in-out infinite}
+.frame{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;backdrop-filter:blur(10px);transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--cy);box-shadow:5px 5px 0 var(--red)}
+.card p,.card li,.tl-list p{color:var(--mut);font-size:.93rem}
+.card small{display:block;color:var(--cy);font-weight:600;margin-bottom:8px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tl-list{border-left:2px solid var(--red);padding-left:26px;list-style:none;display:grid;gap:28px}
+.tl-list li{position:relative}
+.tl-list li:before{content:"";position:absolute;left:-34px;top:5px;width:14px;height:14px;background:var(--bg);border:3px solid var(--cy);transform:rotate(45deg)}
+.tl-list small{color:var(--cy);font-weight:600}
+.filters{margin-bottom:24px}.filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:14px}
+.stats li{flex:1 1 280px;border:2px solid var(--line);border-left:6px solid var(--red);padding:14px 18px;background:var(--card);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pills span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.85rem}
+footer{text-align:center;padding:24px;color:var(--mut);border-top:1px solid var(--line)}
+.js .rv{opacity:0}
+.js .rv.in{animation:swing .9s ease both}
+@keyframes swing{0%{opacity:0;transform:translateY(30px) rotate(-6deg)}55%{opacity:1;transform:rotate(2.5deg)}80%{transform:rotate(-1deg)}100%{opacity:1;transform:none}}
+.rv{transform-origin:top center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+#spider{position:fixed;top:0;right:8px;z-index:19;pointer-events:none;width:30px;display:flex;flex-direction:column;align-items:center}
+#silk{width:1px;height:90px;background:var(--fg);opacity:.5;transition:height .35s ease-out}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr}
+#menu{display:block}
+#links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:20px 5%;background:var(--bg);border-bottom:2px solid var(--red)}
+#links.open{display:flex}
+section{padding:64px 24px}.web{width:120px;height:120px}
+#spider{right:-3px;transform:scale(.65);transform-origin:top}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1}#fx{display:none}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="spider" aria-hidden="true"><div id="silk"></div>
+<svg width="30" height="36" viewBox="0 0 30 36" fill="none" stroke="var(--red)" stroke-width="1.8"><path d="M12 14 5 9 2 1M11 18 3 16 0 9M11 21 3 24 1 33M13 24 8 29 8 35M18 14l7-5 3-8M19 18l8-2 3-7M19 21l8 3 2 9M17 24l5 5v6"/><path d="M15 6l5 8-5 4-5-4zM15 18l6 7-6 10-6-10z" fill="var(--red)"/><path d="M15 21l3 4-3 5-3-5z" fill="var(--cy)" stroke="none"/></svg></div>
+
+<nav>
+<a class="logo" href="#home" aria-label="SM, home"><svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M24 2 43 13v22L24 46 5 35V13z" stroke="var(--red)" stroke-width="2.5"/><path d="M24 2v9M43 13l-7 4M43 35l-7-4M24 46v-9M5 35l7-4M5 13l7 4" stroke="var(--cy)"/><path d="M22 17H12v7h10v7H12M26 31V17l5 8 5-8v14" stroke="var(--fg)" stroke-width="2.8" stroke-linejoin="bevel"/></svg><span>Sachin Meena</span></a>
+<div id="links"><a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+<div class="tools"><button id="theme">Light</button><button id="menu" aria-expanded="false">Menu</button></div>
+</nav>
+
+<main>
+<section class="hero" id="home" data-web="tl tr">
+<div>
+<h1>Sachin<br>Meena</h1>
+<ul class="roles"><li class="on">Video Editor &amp; Filmmaker</li><li>Web Developer</li><li>B.Tech Mechanical Engineering @ NIT Nagaland</li></ul>
+<p class="bio">Second-year Mechanical Engineering undergrad at NIT Nagaland (originally from Jaipur, Rajasthan) blending visual storytelling, video editing, web development, and engineering design.</p>
+<div class="row"><a class="btn pri" href="#projects">Explore Projects</a><a class="btn" href="https://www.youtube.com/@sachinmeenajee" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn" href="#contact">Get in Touch</a></div>
+</div>
+<div class="frame" id="frame">
+<div class="art" id="art">
+<svg viewBox="120 840 900 1360" role="img" aria-label="Reel Runner, a caped character with round glasses and a camera badge, swinging from a line">
+<g class="hang">
+<path d="M665 868 688 1190" stroke="var(--fg)" stroke-width="28" stroke-dasharray="22 28"/>
+<g stroke="#111218" stroke-width="17" stroke-linejoin="round" stroke-linecap="round">
+<path d="M225 1385Q330 1440 450 1405Q520 1385 585 1398L590 1470Q500 1490 420 1530Q320 1580 210 1582Q290 1530 280 1480Q270 1430 225 1385Z" fill="#00b8c8"/>
+<path d="M600 1690 690 1752 545 1818 590 1915 505 1925 440 1798 560 1720Z" fill="#3c4458"/>
+<path d="M700 1690H822L935 1835 825 1995 740 1965 822 1835Z" fill="#4b526b"/>
+<path d="M508 1920 592 1900 620 1998 478 2015ZM728 1955 820 1988 850 2052 700 2042Z" fill="#f5a627"/>
+<path d="M720 1270 775 1330 735 1420 700 1400 735 1330 690 1290Z" fill="#2c2d38"/>
+<path d="M568 1435 737 1408 820 1692 590 1745Z" fill="#2c2d38"/>
+<path d="M588 1432 735 1410 706 1482 622 1495Z" fill="#00f0ff"/>
+<path d="M612 1566 740 1557 746 1650 618 1658Z" fill="#e63946"/>
+<circle cx="679" cy="1607" r="32" fill="#111218"/>
+<path d="M585 1462 638 1522 550 1585 578 1680 522 1690 478 1575Z" fill="#2c2d38"/>
+<circle cx="551" cy="1705" r="39" fill="#f5a627"/>
+<circle cx="632" cy="1325" r="106" fill="#b97a4f"/>
+<path d="M515 1318C495 1230 540 1178 605 1180Q635 1180 652 1195Q695 1170 730 1200Q770 1240 745 1300Q695 1250 640 1275Q580 1300 515 1318Z" fill="#1e1612"/>
+<circle cx="593" cy="1327" r="38" fill="#ffd766"/><circle cx="684" cy="1313" r="38" fill="#ffd766"/>
+<path d="M608 1390Q642 1412 678 1378" fill="none" stroke-width="12"/>
+</g></g>
+<text x="594" y="2153" text-anchor="middle" fill="var(--fg)" style="font:700 50px 'Space Grotesk',sans-serif;letter-spacing:5px">Reel Runner</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section id="experience" data-web="tr">
+<h2>Work experience and internships</h2>
+<ul class="tl-list">
+<li><h3>Social Media &amp; Marketing Intern, SarasTech AI (TeachMitra-AI)</h3><small>Dec 2026 – Present</small><p>Managing end-to-end content workflows, weekly LinkedIn thought-leadership posts, promotional creatives, and AI-animated Reels using ElevenLabs and modern motion workflows.</p></li>
+<li><h3>Junior Marketing Intern, Local Shopping Market</h3><small>3 months, 2026</small><p>Executed digital marketing initiatives, outreach campaigns, and audience growth strategies.</p></li>
+<li><h3>Web Developer Intern, Axiom</h3><small>1 month, 2026</small><p>Developed web interfaces and represented Axiom at the 3-day OCTAVATE / NEST Cluster Exhibition &amp; Symposium at IIT Guwahati (Aug 2026).</p></li>
+<li><h3>Python Programming Intern (Virtual), CodeAlpha</h3><small>1 month</small><p>Completed practical Python development tasks and problem-solving modules.</p></li>
+<li><h3>Air India Campus Ambassador (via Internshala) &amp; Mentor at OGcollege</h3><p>Driving campus outreach and mentoring engineering aspirants with JoSAA/CSAB college and branch counselling.</p></li>
+</ul>
+</section>
+
+<section id="leadership" data-web="tl">
+<h2>Leadership and campus roles</h2>
+<div class="grid">
+<article class="card rv"><h3>Marketing &amp; Design Co-Lead</h3><small>AWS Student Builder Group, NIT Nagaland</small><p>Leading chapter visual identity, event branding, campus outreach, and co-hosting sessions like the AWS Compute &amp; Delivery meetup (Credly Core Team Badge).</p></article>
+<article class="card rv"><h3>Assistant Film &amp; Photography Secretary</h3><small>NIT Nagaland</small><p>Directing campus short films, covering flagship institute events, and leading visual media production.</p></article>
+<article class="card rv"><h3>Former Class Representative</h3><small>Mechanical Engineering, 2025 – Aug 2026</small><p>Coordinated academics, faculty communication, and student initiatives for the batch.</p></article>
+</div>
+</section>
+
+<section id="projects" data-web="tr">
+<h2>Featured projects</h2>
+<div class="row filters"><button data-f="all" aria-pressed="true">All</button><button data-f="web" aria-pressed="false">Web &amp; Tech</button><button data-f="film" aria-pressed="false">Film &amp; Media</button><button data-f="mech" aria-pressed="false">Mechanical &amp; Robotics</button></div>
+<div class="grid">
+<article class="card rv" data-c="web"><h3>EVM (Event Volunteer Management)</h3><small>Web &amp; Tech</small><p>Real-time volunteer coordination platform built with Node.js, Gemini API, and Twilio WhatsApp integration (built at Hack4Brahma, NIT Nagaland).</p><a href="https://github.com/sachinmeena98-uc" target="_blank" rel="noopener">View on GitHub</a></article>
+<article class="card rv" data-c="web"><h3>NIT Nagaland Annual Sports Meet 2026 Platform</h3><small>Web &amp; Tech</small><p>Real-time web platform built to power schedules, updates, and live tracking for the institute's annual sports meet.</p></article>
+<article class="card rv" data-c="mech"><h3>Team Robogen, Smart India Hackathon 2026</h3><small>Mechanical &amp; Robotics</small><p>Team Leader for Project ID PS26112: Modular Autonomous Mobile Robot Platform for Smart Warehouse Automation (shortlisted in SIH 2026 Internal Round at NIT Nagaland).</p></article>
+<article class="card rv" data-c="film"><h3>Short Films, Cinematography &amp; YouTube</h3><small>Film &amp; Media</small><p>Campus short films, cinematic edits, JEE/JoSAA counselling guides, and NIT Nagaland campus vlogs.</p><a href="https://www.youtube.com/@sachinmeenajee" target="_blank" rel="noopener">Watch @sachinmeenajee</a></article>
+<article class="card rv" data-c="web"><h3>Frontend Web Suite</h3><small>Web &amp; Tech</small><p>Built 4 responsive frontend apps: Glassmorphic Weather App (live AQI), Global News Aggregator, L'Aura Dining reservation site, and a multi-page boutique e-commerce store.</p><a href="https://github.com/sachinmeena98-uc" target="_blank" rel="noopener">View on GitHub</a></article>
+<article class="card rv" data-c="mech"><h3>4-Piston Cylinder CAD Assembly</h3><small>Mechanical &amp; Robotics</small><p>Complete 3D mechanical assembly and engineering documentation designed in SolidWorks for Manufacturing Technology.</p></article>
+</div>
+</section>
+
+<section id="achievements" data-web="tl">
+<h2>Achievements and highlights</h2>
+<ul class="stats">
+<li>Shortlisted in SIH 2026 Internal Round (Team Leader, Team Robogen)</li>
+<li>Showcased at OCTAVATE / NEST Cluster Symposium, IIT Guwahati (Aug 2026)</li>
+<li>2nd Place in Survive NIT and 2nd Rank in Photography at Ekarikthin, NIT Nagaland</li>
+<li>Qualified for Viksit Bharat Young Leaders Dialogue (VBYLD) Essay Round; Hero Campus Challenge Season 10 Participant</li>
+<li>Event Volunteer: IEEE SILCON International Conference and NCMDAO 2026, NIT Nagaland</li>
+</ul>
+</section>
+
+<section id="skills" data-web="tr">
+<h2>Skills</h2>
+<div class="grid">
+<article class="card rv"><h3>Video Editing &amp; Creative</h3><div class="pills" data-p="DaVinci Resolve,CapCut,VN Editor,Cinematography,Photography,Brand & Poster Design,Social Media Marketing"></div></article>
+<article class="card rv"><h3>Web &amp; Programming</h3><div class="pills" data-p="HTML,CSS,JavaScript,Three.js,Node.js,Python,C,C++"></div></article>
+<article class="card rv"><h3>Mechanical &amp; CAD/CAE</h3><div class="pills" data-p="SolidWorks,ANSYS,CATIA,Autodesk Fusion,Metrology & Workshop Practice"></div></article>
+</div>
+</section>
+
+<section id="education" data-web="tl">
+<h2>Education</h2>
+<ul class="tl-list">
+<li><h3>B.Tech in Mechanical Engineering, National Institute of Technology Nagaland</h3><small>2025 – 2029</small><p>CGPA: 7.00 (Sem III SGPA: 7.52)</p></li>
+<li><h3>St. Wilfred School, Jaipur, Rajasthan</h3><small>RBSE</small><p>Senior Secondary (Class 12): 79%<br>Secondary (Class 10): 77.67%</p></li>
+</ul>
+</section>
+
+<section id="contact" data-web="tl tr">
+<h2>Get in touch</h2>
+<p class="bio">For editing, web or engineering work, write to sachinjeetips@gmail.com.</p>
+<div class="row"><button class="btn pri" id="copy">Copy email</button><a class="btn" href="mailto:sachinjeetips@gmail.com">Send email</a><a class="btn" href="https://github.com/sachinmeena98-uc" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/sachin-meena-3b328336a" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.youtube.com/@sachinmeenajee" target="_blank" rel="noopener">YouTube</a></div>
+</section>
+</main>
+<footer>© 2026 Sachin Meena</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+root.classList.add('js');
+
+// Theme
+function theme(t){root.dataset.theme=t;store.set('theme',t);$('#theme').textContent=t==='dark'?'Light':'Dark';$('#theme').setAttribute('aria-label','Switch to '+$('#theme').textContent+' mode');}
+theme(store.get('theme')==='light'?'light':'dark');
+$('#theme').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#links').classList.remove('open')});
+
+// 3D tilt
+$('#frame').onpointermove=e=>{if(calm||e.pointerType!=='mouse')return;const r=$('#frame').getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('#art').style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`};
+$('#frame').onpointerleave=()=>$('#art').style.transform='';
+
+// Corner webs: two layers of spokes and sagging threads
+function web(){const A=[0,18,36,54,72,90].map(a=>a*Math.PI/180),pt=(r,a)=>(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1);
+const layer=(n,step,col)=>{let d=A.map(a=>'M0 0L'+pt(n*step+14,a)).join('');for(let i=1;i<=n;i++){const r=i*step;d+='M'+pt(r,0);for(let j=1;j<A.length;j++)d+='Q'+pt(r*.83,(A[j-1]+A[j])/2)+' '+pt(r,A[j])}return`<path d="${d}" stroke="${col}"/>`};
+return layer(6,28,'var(--web)')+layer(3,31,'var(--red)')}
+$$('[data-web]').forEach(s=>s.dataset.web.split(' ').forEach(p=>s.insertAdjacentHTML('afterbegin',`<svg class="web ${p}" viewBox="0 0 190 190" aria-hidden="true">${web()}</svg>`)));
+
+// Spider follows scroll
+function drop(){const p=scrollY/Math.max(1,root.scrollHeight-innerHeight);$('#silk').style.height=80+p*(innerHeight-140)+'px'}
+addEventListener('scroll',drop,{passive:true});addEventListener('resize',drop);drop();
+
+// Menu, roles, pills, filters, reveal
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'));
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+let n=0;if(!calm)setInterval(()=>{const l=$$('.roles li');l[n].classList.remove('on');n=(n+1)%l.length;l[n].classList.add('on')},2200);
+$$('.pills').forEach(p=>p.dataset.p.split(',').forEach(s=>{const e=document.createElement('span');e.textContent=s;p.append(e)}));
+$$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-c]').forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f;c.classList.add('in')})});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(e=>io.observe(e))}else root.classList.remove('js');
+$$('.rv').forEach(e=>e.onanimationend=a=>{if(a.animationName==='swing'){e.classList.remove('rv','in')}});
+
+// Copy email
+$('#copy').onclick=async()=>{const m='sachinjeetips@gmail.com';let ok=true;try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+$('#copy').textContent=ok?'Email copied':'Copy failed, use Send email';setTimeout(()=>$('#copy').textContent='Copy email',2000)};
+
+// Cursor thread and web burst
+const cv=$('#fx'),g=cv.getContext('2d');let trail=[],bursts=[],run=false;
+function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width='100%';cv.style.height='100%';g.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+const line=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+function draw(){const now=performance.now(),cy=getComputedStyle(root).getPropertyValue('--cy'),red='#E63946';
+g.clearRect(0,0,innerWidth,innerHeight);g.shadowBlur=0;g.lineWidth=1;g.strokeStyle=cy;
+trail=trail.filter(p=>now-p.t<450);bursts=bursts.filter(b=>now-b.t<750);
+for(let i=1;i<trail.length;i++){const p=trail[i],q=trail[i-1];g.globalAlpha=1-(now-p.t)/450;line(q.x,q.y,p.x,p.y);if(i>5&&i%3===0){const o=trail[i-5];line(o.x,o.y+8,p.x,p.y)}}
+bursts.forEach(b=>{const k=(now-b.t)/750,R=15+80*(1-(1-k)**3);g.globalAlpha=1-k;g.shadowBlur=12;g.lineWidth=1.6;g.strokeStyle=g.shadowColor=red;
+for(let i=0;i<8;i++){const a=i*Math.PI/4;line(b.x,b.y,b.x+Math.cos(a)*R,b.y+Math.sin(a)*R)}
+g.strokeStyle=g.shadowColor=cy;[.4,.65,.9].forEach(s=>{g.beginPath();for(let i=0;i<=8;i++){const a=i*Math.PI/4,x=b.x+Math.cos(a)*R*s,y=b.y+Math.sin(a)*R*s;i?g.quadraticCurveTo(b.x+Math.cos(a-Math.PI/8)*R*s*.75,b.y+Math.sin(a-Math.PI/8)*R*s*.75,x,y):g.moveTo(x,y)}g.stroke()})});
+g.globalAlpha=1;run=trail.length+bursts.length>0;if(run)requestAnimationFrame(draw)}
+const kick=()=>{if(!run){run=true;requestAnimationFrame(draw)}};
+if(!calm){addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){trail.push({x:e.clientX,y:e.clientY,t:performance.now()});kick()}});
+addEventListener('pointerdown',e=>{bursts.push({x:e.clientX,y:e.clientY,t:performance.now()});kick()})}
+</script>
+</body>
+</html>
